@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ucapan Ulang Tahun Kakak</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif}
+    body{
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+      text-align:center;
+      background: linear-gradient(180deg,#fff8fb,#fffdfd 40%);
+    }
+
+    .slide{height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:20px;flex-direction:column}
+    .slide1{background:linear-gradient(180deg,#ffafcc,#ffe5f1,#fcddec)}
+    .slide2{background:linear-gradient(180deg,#ffe0d1,#ffefe7,#ffd3bf,#ffbfa5);flex-direction:row;flex-wrap:wrap;gap:25px;padding:30px}
+    .slide3{background:linear-gradient(180deg,#ffe5f0,#ffbdd2,#ff8fa3)}
+
+    .box-text{
+      background:linear-gradient(145deg,rgba(255,255,255,0.95),rgba(255,245,245,0.9));
+      padding:20px 25px;border-radius:20px;backdrop-filter:blur(4px);
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);max-width:80%;border:1px solid rgba(255,255,255,0.5);
+      text-align:center;
+    }
+
+    .title{font-size:35px;font-weight:700;animation:fadeInUp 2s ease forwards;opacity:0;
+      background:linear-gradient(90deg,#d6336c,#ff8fa3);-webkit-background-clip:text;color:transparent}
+    @keyframes fadeInUp{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:translateY(0)}}
+    .bounce{animation:bounce 2s infinite ease-in-out}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+
+    /* ====== CAKE STYLES ====== */
+    /* container ukuran responsif: gunakan vw agar menyesuaikan layar HP */
+    .cake-wrap{width:min(48vw,320px);max-width:320px;display:flex;align-items:center;justify-content:center}
+    .cake{
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      position:relative;
+      margin:10px 0;
+    }
+
+    /* plate */
+    .plate{
+      width:92%;
+      height:18px;
+      background:linear-gradient(90deg,#fff1e6,#ffe8d6);
+      border-radius:50%/60%;
+      box-shadow:0 6px 14px rgba(0,0,0,0.12);
+      margin-top:18px;
+    }
+
+    /* cake layers */
+    .layer{
+      width:86%;
+      border-radius:18px;
+      padding:12px 8px;
+      margin:6px 0;
+      position:relative;
+      box-shadow:0 6px 10px rgba(0,0,0,0.08);
+      overflow:visible;
+    }
+    .layer.choco{background:linear-gradient(180deg,#7b3f2a,#583018);}
+    .layer.cream{background:linear-gradient(180deg,#fff6ea,#ffeccf);}
+    .layer.pink{background:linear-gradient(180deg,#ffcad4,#ff9fb7);}
+
+    /* frosting drip (atas tiap lapis) */
+    .frosting{
+      position:absolute;
+      left:6%;
+      right:6%;
+      height:18px;
+      top:-12px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#fff8f6,#fff0ee);
+      box-shadow:inset 0 -6px 8px rgba(0,0,0,0.03);
+      z-index:5;
+    }
+
+    /* sprinkle kecil di frosting */
+    .sprinkles{position:absolute;left:12%;right:12%;top:-6px;height:12px;display:flex;justify-content:space-around;align-items:center;z-index:6}
+    .sprinkles span{width:6px;height:2.8px;border-radius:3px;display:inline-block;transform:rotate(20deg)}
+    .s1{background:#ffd662}
+    .s2{background:#ff6b9a}
+    .s3{background:#8ad4ff}
+    .s4{background:#b38bff}
+    .s5{background:#ff7b47}
+
+    /* candle */
+    .candle{
+      width:22px;height:60px;border-radius:6px;background:linear-gradient(180deg,#ffe2e8,#ffd1dd);
+      position:absolute;top:-78px;left:50%;transform:translateX(-50%);z-index:10;
+      box-shadow:0 4px 8px rgba(0,0,0,0.12), inset 0 -6px 6px rgba(255,255,255,0.4);
+      display:flex;align-items:flex-start;justify-content:center;flex-direction:column;
+    }
+    /* candle stripes */
+    .candle::before,.candle::after{
+      content:"";position:absolute;width:100%;height:100%;left:0;top:0;border-radius:6px;
+      background-image:repeating-linear-gradient(180deg, rgba(255,255,255,0.12) 0 6px, rgba(255,255,255,0) 6px 12px);
+      mix-blend-mode:overlay;opacity:0.9;
+    }
+
+    /* flame */
+    .flame{
+      width:16px;height:22px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;
+      background: radial-gradient(circle at 35% 30%, #fff3a0 0 10%, #ffd86b 11% 28%, #ff7b47 29% 60%, transparent 61%);
+      position:absolute;top:-28px;left:50%;transform:translateX(-50%) rotate(-8deg);
+      filter:drop-shadow(0 6px 6px rgba(255,125,70,0.2));
+      animation:flame 1s ease-in-out infinite;
+      z-index:12;
+    }
+    @keyframes flame{0%{transform:translateX(-50%) rotate(-4deg) scaleY(0.98)}50%{transform:translateX(-50%) rotate(-8deg) scaleY(1.06)}100%{transform:translateX(-50%) rotate(-4deg) scaleY(0.98)}}
+
+    /* cherry top decoration */
+    .cherry{
+      width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#ff3b5c,#d91f45);
+      position:absolute;top:-8px;left:50%;transform:translateX(-40%);box-shadow:0 4px 8px rgba(0,0,0,0.12),inset 0 -4px 6px rgba(255,255,255,0.25);z-index:11;
+    }
+    .cherry::after{content:"";position:absolute;width:2px;height:12px;background:#3b1b12;left:6px;top:-10px;border-radius:2px;transform:rotate(-20deg)}
+
+    /* small decorations on sides */
+    .dot{
+      width:10px;height:10px;border-radius:50%;background:linear-gradient(180deg,#fff8b2,#ffd662);
+      position:absolute;bottom:6px;left:8%;box-shadow:0 4px 6px rgba(0,0,0,0.06)
+    }
+    .dot.r{left:auto;right:8%;background:linear-gradient(180deg,#ffc8e0,#ff7b9a)}
+
+    /* sizing helpers for mobile */
+    @media (max-width:420px){
+      .cake-wrap{width:78vw}
+      .candle{height:52px;width:18px}
+      .flame{width:12px;height:18px;top:-22px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1 -->
+  <section class="slide slide1">
+    <div class="box-text">
+      <h1 class="title">SELAMAT ULANG TAHUN KAKAKUUUU💗</h1>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide slide2">
+    <div class="box-text" style="max-width:350px;">
+      <h2 style="background:linear-gradient(90deg,#b41e53,#ff5c8a);-webkit-background-clip:text;color:transparent;">
+        Ucapan🎁🪄🎊🎀
+      </h2>
+
+      <p style="margin-top:10px;">
+        Selamat ulang tahun yang ke-24, kak ❤️  
+        Telat dikit kak, Selamat Ulang Tahun kakak Ajengggg, semoga diberi kesehatan selalu yakk sama semoga umurnya panjang biar aku bisa minta duit terussss😁✨
+      </p>
+    </div>
+
+    <!-- GANTI IMG dengan CAKE HTML/CSS -->
+    <div class="cake-wrap" aria-hidden="true">
+      <div class="cake" role="img" aria-label="Ilustrasi kue ulang tahun dengan lilin">
+        <!-- candle + flame + cherry -->
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+        <div class="cherry"></div>
+
+        <!-- top layer (pink frosting) -->
+        <div class="layer pink" style="height:56px;">
+          <div class="frosting"></div>
+          <div class="sprinkles">
+            <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span>
+          </div>
+        </div>
+
+        <!-- middle cream layer -->
+        <div class="layer cream" style="height:52px;">
+          <div class="frosting" style="top:-10px"></div>
+          <div class="sprinkles">
+            <span class="s3"></span><span class="s1"></span><span class="s4"></span><span class="s2"></span><span class="s5"></span>
+          </div>
+        </div>
+
+        <!-- bottom chocolate layer -->
+        <div class="layer choco" style="height:48px;">
+          <div class="frosting" style="top:-10px;background:linear-gradient(180deg,#fdf0e6,#fbe6dd)"></div>
+          <div class="dot"></div>
+          <div class="dot r"></div>
+        </div>
+
+        <!-- plate -->
+        <div class="plate"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide slide3">
+    <div class="box-text bounce">
+      <h1 style="background:linear-gradient(90deg,#d81b60,#ff8fa3);-webkit-background-clip:text;color:transparent;">
+        SEHAT SELALU KAK :)
+      </h1>
+    </div>
+  </section>
+
+</body>
+</html>
